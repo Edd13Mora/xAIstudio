@@ -1,0 +1,43 @@
+name: publish-pkg
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-pkg.yml']
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: build-uwp run id
+        required: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN="${{ github.event.inputs.run_id }}"
+          if [ -z "$RUN" ]; then RUN=$(gh run list -R "$GITHUB_REPOSITORY" -w build-uwp -s success -L 1 --json databaseId -q '.[0].databaseId'); fi
+          echo "run=$RUN"
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n xAI-Studio-Xbox -D art
+          mkdir out
+          cp "$(find art -name '*_x64.msix' | head -1)" out/app.msix
+          cp "$(find art -path '*Dependencies/x64/*' -name 'Microsoft.VCLibs.x64*.appx' | head -1)" out/Microsoft.VCLibs.x64.14.00.appx
+          cp "$(find art -name '*.cer' | head -1)" out/app.cer
+          cd out && sha256sum * > SHA256SUMS && echo "$RUN" > RUN_ID && cat SHA256SUMS
+      - name: Push to pkg branch
+        run: |
+          set -euo pipefail
+          cd out
+          git init -q -b pkg
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A && git commit -qm "Package from run $(cat RUN_ID)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" pkg
