@@ -23,7 +23,7 @@
 namespace xllama {
 
 #ifndef XLLAMA_STORE_SKU
-inline constexpr wchar_t kStudioDefaultChat[] = L"hf-00fe7986ff5f6b463e62455821146049";
+inline constexpr wchar_t kStudioDefaultChat[] = L"qwen35-0.8b" /* Xbox One: small starter */;
 inline constexpr wchar_t kStudioDefaultImage[] = L"sd-turbo-fp16";
 inline constexpr wchar_t kStudioDefaultAudio[] = L"whisper-base-cpu-fp32";
 struct StudioSetupState {

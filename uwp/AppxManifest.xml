@@ -13,7 +13,7 @@
        -BuildRevision) so every build is uniquely, monotonically versioned and
        the console always accepts an in-place update. Local builds keep .0. -->
   <Identity
-    Name="ChristopheCONIGLIO.xAIstudio"
+    Name="FahdAbida.xAIstudioOne"
     Publisher="CN=xAIstudio-dev"
     Version="1.0.0.0"
     ProcessorArchitecture="x64" />
@@ -23,7 +23,7 @@
     PhonePublisherId="00000000-0000-0000-0000-000000000000" />
 
   <Properties>
-    <DisplayName>xAI Studio</DisplayName>
+    <DisplayName>xAI Studio One</DisplayName>
     <PublisherDisplayName>ChristopheCONIGLIO</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -48,7 +48,7 @@
          whose wWinMain calls CoreApplication::Run(winrt::make<App>()). -->
     <Application Id="xllama" Executable="xllama.exe" EntryPoint="xllama.App">
       <uap:VisualElements
-        DisplayName="xAI Studio"
+        DisplayName="xAI Studio One"
         Description="Local AI studio for Xbox Series X and Series S"
         BackgroundColor="#000000"
         Square150x150Logo="Assets\Square150x150Logo.png"

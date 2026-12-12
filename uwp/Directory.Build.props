@@ -18,4 +18,9 @@
     <CLToolPath>$([MSBuild]::EnsureTrailingSlash('$(XllamaCompilerCache)'))</CLToolPath>
     <UseMultiToolTask>true</UseMultiToolTask>
   </PropertyGroup>
+  <!-- Xbox One port: Jaguar CPU has AVX + F16C but no AVX2/FMA.
+       Default AVX for the Xbox One build; pass /p:XllamaArch=AVX2 for Series X|S. -->
+  <PropertyGroup>
+    <XllamaArch Condition="'$(XllamaArch)' == ''">AVX</XllamaArch>
+  </PropertyGroup>
 </Project>
